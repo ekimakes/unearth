@@ -207,6 +207,8 @@ footer {
 .maker { padding-bottom: 10px; font-size: 16px; color: var(--ink); }
 .maker span { display: inline-block; } /* On a phone, the second sentence wraps whole */
 .maker a { display: inline-block; padding: 8px 7px; margin: -8px -7px; } /* A bigger tap area, with the text where it was */
+.listed { padding: 6px 0 14px; }
+.listed a { display: inline-block; vertical-align: top; } /* Centered like the text around it, with no gap under it for letters that hang below the line */
 
 @media (max-width: 640px) {
   .compare, .compare thead, .compare tbody { display: block; }
@@ -363,6 +365,7 @@ footer {
 
 <footer>
   <p class="maker">Made by Ekimakes. <span>Follow on <a href="https://x.com/ekimakes">X</a> and <a href="https://www.instagram.com/ekimakes/">Instagram</a>.</span></p>
+  <p class="listed"><a href="https://macpip.com/apps/unearth?ref=badge"><img src="https://macpip.com/badge-listed.svg" width="190" height="52" alt="Listed on MacPip" loading="lazy"></a></p>
   <p>Screens show a sample Mac with free photos from Unsplash. This site has no cookies or analytics. <a href="https://github.com/ekimakes/unearth" data-source>Source code</a>, GPL-3.0.</p>
 </footer>
 
@@ -373,7 +376,7 @@ const RELEASE = { repo: 'ekimakes/unearth', file: 'Unearth.dmg' };
 const RELEASES_API = `https://api.github.com/repos/${RELEASE.repo}/releases?per_page=100`;
 const SAVED_KEY = 'unearth.downloads';
 const SAVED_FOR = 60 * 1000; // GitHub allows 60 requests an hour per visitor, and its answer can be a minute old anyway.
-const CLICK_HOLDS_FOR = 10 * 60 * 1000; // A click that never reaches GitHub's count stops showing after this.
+const CLICK_HOLDS_FOR = 30 * 60 * 1000; // GitHub's count can take minutes. A click that never reaches it stops showing after this.
 
 /// What the page needs from GitHub's list of releases: downloads of every file of every release, and the newest
 /// release's version and size.

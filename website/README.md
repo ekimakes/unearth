@@ -2,6 +2,8 @@
 
 One static page: `index.html`, with its CSS and JavaScript inside it, and the pictures in `assets/`. Each picture is twice as wide in pixels as it appears on the page, so it stays sharp on a Retina screen. The `-phone` versions show less of the screen, so the words stay readable on a small display. There's no build step, no cookies, no analytics, no third-party scripts and no web fonts. Any static host can serve this folder as it is.
 
+Apart from GitHub's download number, the one thing the page loads from another site is MacPip's "Listed on MacPip" badge in the footer. The browser fetches it only when a visitor scrolls near the footer, and on 2026-11-07 MacPip's server sent it without cookies.
+
 ## Preview it
 
 ```bash
@@ -16,7 +18,7 @@ The number next to the button is GitHub's own count. On load, the page asks `htt
 
 - It counts downloads, not unique people. One person downloading twice counts twice.
 - GitHub allows 60 of these requests an hour per visitor, so the page keeps the answer in `localStorage` for a minute, which is also how old GitHub's answer can be.
-- A click on the button adds one on screen right away for the person who clicked. GitHub counts it a moment later, and its number takes over once it has caught up. A click that never reaches GitHub's count stops showing after 10 minutes.
+- A click on the button adds one on screen right away for the person who clicked. GitHub can take several minutes to count it, and its number takes over once it has caught up. A click that never reaches GitHub's count stops showing after 30 minutes.
 - Other visitors see a new download the next time they load the page. The site has no server of its own, so it can't update a page that's already open.
 - If GitHub can't be reached, the page shows the last number that visitor saw. With nothing saved, it shows the button alone. It never shows a made-up number.
 - At zero it says "Be the first to download".
